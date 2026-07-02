@@ -12,8 +12,14 @@ This document contains the engineering rules for pomodoro-web.
 - Support start, pause, resume, and reset.
 - Disable or clearly reject actions that are invalid for the current timer
   state.
-- When the countdown reaches zero, stop it at zero and show a clear visual
-  completion state. Audio notifications are out of scope for this milestone.
+- Support focus sessions with a 25-minute default and break sessions with a
+  5-minute default.
+- Accept whole-minute break durations from 1 through 60 minutes.
+- Prepare the next focus or break mode after completion, but never auto-start it.
+- When a countdown reaches zero, stop it at zero and provide visual, audio, and
+  browser notifications.
+- Browser notifications must handle unsupported, default, granted, and denied
+  permission states without blocking the timer.
 - Preserve a predictable state model: idle, running, paused, and completed.
 
 ## User-Facing States
@@ -23,7 +29,10 @@ This document contains the engineering rules for pomodoro-web.
   180 minutes. Do not start an invalid timer.
 - Running: Show the remaining time and an available pause action.
 - Paused: Keep the remaining time visible and provide resume and reset actions.
-- Completed: Show that the focus session is complete and provide a reset action.
+- Completed: Show that the active focus or break session is complete and provide
+  a reset action.
+- Notification unavailable/denied: Keep visual and audio completion feedback
+  available and explain how browser notifications can be enabled.
 - Loading and network errors are not applicable to the first milestone because
   it uses no external services.
 
@@ -36,6 +45,8 @@ This document contains the engineering rules for pomodoro-web.
   second.
 - Do not rely on color alone to communicate running, paused, error, or completed
   states.
+- Use a calm, low-glare palette while preserving readable contrast and visible
+  focus indicators.
 - Support small phone screens and desktop layouts without horizontal overflow.
 - Target current stable Chrome, Safari, Firefox, and Edge.
 
@@ -43,6 +54,7 @@ This document contains the engineering rules for pomodoro-web.
 
 - `src/features/clock`: Japan-time display, hooks, and tests.
 - `src/features/timer`: timer UI, state logic, domain helpers, and tests.
+- `src/features/notifications`: audio and browser-notification adapters and tests.
 - `src/components`: shared presentational components.
 - `src/domain`: pure business logic, domain types, and invariants shared across
   features.
@@ -59,6 +71,10 @@ Prefer feature-local code until reuse across features is demonstrated.
 - Styling: Tailwind CSS.
 - Tests: Vitest, Testing Library, and `userEvent`.
 - Quality tools: ESLint and Prettier.
+- Browser capabilities: Web Audio or a bundled local audio asset, plus the
+  Notifications API with feature detection.
+- Local persistence: `localStorage` for focus duration, break duration, and mute
+  preference only.
 - External APIs, databases, authentication, payment, analytics, and
   infrastructure are not required for the first milestone.
 
@@ -100,6 +116,15 @@ that React and browser APIs can express clearly.
 - Cover duration boundaries: below 1, 1, 180, above 180, non-numeric, and
   non-integer input.
 - Cover start, pause, resume, reset, and completion transitions.
+- Cover focus and break modes using the approved durations and manual-start
+  transitions.
+- Cover 5-minute break defaults, 1-to-60-minute validation, and manual starts.
+- Cover granted, denied, default, and unsupported browser-notification states.
+- Mock audio and browser notification boundaries; do not depend on real device
+  output in automated tests.
+- Cover valid, invalid, corrupt, and unavailable `localStorage` states.
+- Verify that active timer state, history, and notification permission are not
+  persisted.
 - Use fake timers and a fixed system time for deterministic clock and countdown
   tests.
 - Verify the Japan-time display independently of the test machine's timezone.
@@ -126,15 +151,44 @@ before treating the setup as complete.
 
 Ask before:
 
-- Deployment or CI/CD configuration.
+- Publishing to GitHub Pages or changing the approved CI/CD design.
 - Destructive commands or data deletion.
-- Adding external services, persistence, authentication, analytics, or secrets.
+- Adding external services, authentication, analytics, secrets, or persistence
+  beyond the approved local settings.
 - Security-sensitive changes or collection of personal data.
+- Changing the approved notification or break-session behavior.
 - Major dependency or framework changes.
 - Expanding the first milestone or changing accepted behavior.
 
 Never commit credentials or real secrets. The first milestone should process all
 timer state locally and retain no personal data.
+
+## Performance and Delivery Targets
+
+- Keep initial JavaScript at or below 200KB gzip.
+- Reflect normal local UI interactions within 100ms.
+- Keep displayed timer error within one second while active and on the first
+  update after returning from the background.
+- Run format, lint, type-check, test, and build jobs in GitHub Actions.
+- Publish to GitHub Pages only after acceptance checks pass and the user
+  explicitly approves the external deployment action.
+
+## Approved Future Roadmap
+
+Do not mix roadmap work into the first milestone.
+
+- Milestone 2, in order:
+  1. Add a manual-start 15-minute long break after four completed focus sessions.
+  2. Add system, light, and dark themes using `prefers-color-scheme` by default.
+  3. Restore active timers from timestamps when saved less than 12 hours ago.
+- Milestone 3:
+  - Store local session history in IndexedDB.
+  - Show today, 7-day, and 30-day focused minutes and completed-session counts.
+  - Provide full history deletion.
+  - Do not add accounts, cloud sync, rankings, streaks, or productivity scores.
+
+Define and approve milestone-specific acceptance criteria before implementing
+any roadmap item.
 
 ## Git and Review Conventions
 
@@ -154,6 +208,10 @@ timer state locally and retain no personal data.
   clearly reported.
 - Program code has been reviewed and actionable findings are resolved.
 - Empty, validation, running, paused, and completed states are handled.
+- Focus and break sessions, audio feedback, and browser-notification fallbacks
+  are handled.
+- Approved settings persist locally without persisting active timer state.
+- Performance targets and GitHub Actions checks pass.
 - Keyboard access, responsive layout, and basic accessibility are verified.
 - Documentation reflects durable decisions.
 - No unrelated changes or secrets are included.

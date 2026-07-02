@@ -14,25 +14,34 @@ commands belong in `docs/development-guidelines.md`.
 - Core workflows:
   1. Check the current time in Japan.
   2. Set a focus duration.
-  3. Start, pause, resume, or reset the countdown.
+  3. Run focus and break timers with completion notifications.
 - First milestone: A responsive local web app that displays Japan Standard Time
-  and provides a usable focus timer.
+  and provides focus and break timers.
 - Success criteria:
   - Japan time is displayed in `Asia/Tokyo` and updates every second.
   - A duration from 1 to 180 minutes can be set.
   - The countdown can be started, paused, resumed, and reset.
-  - Reaching zero produces a clear visual completion state.
+  - Focus and break sessions can be distinguished and operated.
+  - Reaching zero produces visual, audio, and browser notifications.
+  - Focus duration, break duration, and mute preference survive a reload.
   - Invalid durations are explained without starting the timer.
+  - The interface uses a calm, eye-friendly color palette.
 - Non-goals for the first milestone: Authentication, databases, cloud sync,
-  analytics, multiple timezones, deployment, and audio notifications.
+  analytics, multiple timezones, session history, statistics, active-timer
+  persistence, long breaks, and theme switching.
+- Approved roadmap:
+  - Milestone 2: a 15-minute long break after four completed focus sessions,
+    system/light/dark themes, then active-timer restoration.
+  - Milestone 3: local-only session history and simple daily, 7-day, and 30-day
+    statistics.
 
 ## Codex Operating Notes
 
 - Treat the project profile above as the source of truth for product context.
 - Ask before guessing about unclear requirements, security, deployment, data
   retention, or permissions.
-- Do not add external APIs, persistence, authentication, or analytics without
-  approval.
+- Do not add external APIs, authentication, analytics, or persistence beyond
+  the approved local settings without approval.
 - Keep this file concise and place detailed engineering conventions in `docs/`
   or repeatable workflows in `skills/`.
 - Update the relevant guidance when a durable project decision changes.
