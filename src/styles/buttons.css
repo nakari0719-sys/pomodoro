@@ -1,0 +1,66 @@
+.timer-actions {
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+}
+
+.primary-button,
+.secondary-button,
+.ghost-button {
+  min-height: 2.85rem;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 0.85rem;
+  font-weight: 750;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.primary-button {
+  min-width: 9rem;
+  color: #fffdf8;
+  background: #587566;
+  box-shadow: 0 8px 20px rgba(67, 98, 81, 0.2);
+}
+
+.secondary-button {
+  color: #385345;
+  border-color: #bfcfc5;
+  background: #edf2ed;
+}
+
+.ghost-button {
+  color: #617168;
+  border-color: #d2dbd5;
+  background: transparent;
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.ghost-button:hover {
+  transform: translateY(-1px);
+}
+
+.full-width {
+  width: 100%;
+  margin-top: 0.65rem;
+}
+
+.completion-message {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 1rem 1.2rem;
+  color: #365744;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .timer-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

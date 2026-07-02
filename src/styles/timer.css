@@ -1,0 +1,101 @@
+.timer-card,
+.settings-card,
+.focus-note,
+.completion-message {
+  border: 1px solid rgba(79, 106, 91, 0.14);
+  border-radius: 1.5rem;
+  background: rgba(249, 248, 242, 0.9);
+  box-shadow: 0 18px 60px rgba(50, 70, 59, 0.1);
+}
+
+.timer-card {
+  padding: clamp(1.4rem, 5vw, 3.5rem);
+  text-align: center;
+}
+
+.mode-break {
+  background: rgba(246, 240, 232, 0.93);
+}
+
+.session-heading {
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.session-badge {
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  color: #476454;
+  background: #dce9df;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.mode-break .session-badge {
+  color: #795744;
+  background: #f0ded2;
+}
+
+.timer-title {
+  margin: 1rem 0 0;
+  font-family: Georgia, "Yu Mincho", serif;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+
+.timer-display {
+  margin: 0.3rem 0;
+  color: #30483b;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: clamp(4.4rem, 13vw, 8.5rem);
+  font-weight: 650;
+  letter-spacing: -0.08em;
+  line-height: 1.1;
+  text-indent: -0.08em;
+}
+
+.timer-caption {
+  margin: 0 0 2rem;
+  color: #718078;
+  font-size: 0.9rem;
+}
+
+.settings-card,
+.focus-note {
+  padding: 1.4rem;
+}
+
+.settings-card h2 {
+  margin: 0.35rem 0 1rem;
+  font-family: Georgia, "Yu Mincho", serif;
+  font-size: 1.3rem;
+}
+
+.permission-state {
+  gap: 0.65rem;
+  margin: 0 0 1.2rem;
+  color: #53665b;
+  font-size: 0.88rem;
+}
+
+.permission-denied,
+.permission-unsupported {
+  background: #b27863;
+  box-shadow: 0 0 0 5px rgba(178, 120, 99, 0.12);
+}
+
+.focus-note {
+  margin: 0;
+  color: #53665b;
+}
+
+.focus-note p {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+}
+
+.focus-note footer {
+  margin-top: 0.5rem;
+  color: #849188;
+  font-size: 0.78rem;
+}

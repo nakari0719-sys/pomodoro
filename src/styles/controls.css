@@ -1,0 +1,54 @@
+.duration-field {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) auto;
+  gap: 0.75rem;
+  max-width: 430px;
+  margin: 0 auto 1.2rem;
+}
+
+.field-label {
+  display: grid;
+  gap: 0.4rem;
+  color: #65746c;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.field-label input {
+  width: 100%;
+  min-height: 2.85rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #cbd6cf;
+  border-radius: 0.8rem;
+  color: #27372f;
+  background: #fdfcf8;
+}
+
+.mute-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #6d7b73;
+  font-size: 0.82rem;
+}
+
+.mute-control input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #587566;
+}
+
+.error-message {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #985843;
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+@media (max-width: 480px) {
+  .duration-field {
+    grid-template-columns: 1fr;
+  }
+}
